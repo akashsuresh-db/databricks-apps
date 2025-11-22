@@ -1,0 +1,49 @@
+# Databricks App Configuration
+# This file defines how your app will run in Databricks
+
+# App metadata
+name: databricks-genie-chatbot
+description: "Interactive chatbot powered by Databricks Genie APIs"
+
+# Command to start the application
+# This will run when the app starts in Databricks
+command: ["python", "run_app.py"]
+
+# Environment configuration
+env:
+  # These will be automatically set by Databricks
+  - name: DATABRICKS_HOST
+    valueFrom: databricks-host
+  - name: DATABRICKS_TOKEN
+    valueFrom: databricks-token
+  
+  # App-specific configuration
+  - name: FASTAPI_HOST
+    value: "0.0.0.0"
+  - name: FASTAPI_PORT
+    value: "8000"
+  - name: DASH_HOST
+    value: "0.0.0.0"
+  - name: DASH_PORT
+    value: "8050"
+  - name: DASH_DEBUG
+    value: "false"
+  - name: FASTAPI_DEBUG
+    value: "false"
+
+# Port configuration - Databricks Apps will expose port 8050
+port: 8050
+
+# Health check endpoint
+# Databricks will ping this to ensure the app is running
+health:
+  path: /
+  port: 8050
+  initial_delay_seconds: 30
+  period_seconds: 10
+
+# Resource requirements (optional)
+# resources:
+#   cpu: "1"
+#   memory: "2Gi"
+
