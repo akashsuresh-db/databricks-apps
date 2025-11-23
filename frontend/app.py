@@ -247,7 +247,12 @@ app = dash.Dash(
 app.title = "Databricks Chatbot"
 
 # FastAPI backend URL
-BACKEND_URL = f"http://{settings.fastapi_host}:{settings.fastapi_port}"
+# Use relative URL if frontend and backend are on same port (unified deployment)
+# Otherwise use full URL (local development with separate services)
+if settings.fastapi_port == settings.dash_port:
+    BACKEND_URL = ""  # Relative URL - same origin
+else:
+    BACKEND_URL = f"http://{settings.fastapi_host}:{settings.fastapi_port}"
 
 
 # Layout components

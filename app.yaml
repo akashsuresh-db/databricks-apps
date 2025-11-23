@@ -6,8 +6,8 @@ name: databricks-genie-chatbot
 description: "Interactive chatbot powered by Databricks Genie APIs"
 
 # Command to start the application
-# This will run when the app starts in Databricks
-command: ["python", "run_app.py"]
+# Combined server serving both frontend and backend on single port
+command: ["python", "main.py"]
 
 # Environment configuration
 env:
@@ -18,12 +18,12 @@ env:
     valueFrom: databricks-token
   
   # App-specific configuration
-  # Backend on localhost only (not publicly accessible)
+  # Unified server on port 8080
+  # Both frontend (/) and backend API (/api/v1/*) on same service
   - name: FASTAPI_HOST
-    value: "127.0.0.1"
+    value: "0.0.0.0"
   - name: FASTAPI_PORT
-    value: "8000"
-  # Frontend on all interfaces (publicly accessible)
+    value: "8080"
   - name: DASH_HOST
     value: "0.0.0.0"
   - name: DASH_PORT
